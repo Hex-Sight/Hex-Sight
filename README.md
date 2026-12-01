@@ -16,7 +16,7 @@
 
 <p align="center">
   <img src="assets/badge-npm.png" height="28" alt="npm 0.4.0">
-  <img src="assets/badge-tests.png" height="28" alt="tests: 2,338 run, 0 fail">
+  <img src="assets/badge-tests.png" height="28" alt="tests: 2,369 run, 0 fail">
   <img src="assets/badge-chains.png" height="28" alt="chains: 5">
   <img src="assets/badge-uploads.png" height="28" alt="uploads: nothing">
   <img src="assets/badge-licence.png" height="28" alt="licence: free to use">
@@ -24,15 +24,15 @@
 
 <a href="https://hexsight.app"><img src="assets/hexsight-showcase.png" alt="HexSight screens: the check page, a coin's creator powers, and Paste Guard stopping a key." width="100%"></a>
 
-<a href="https://github.com/Hex-Sight/changelog"><img src="assets/hexsight-work.png" alt="Built in the open: 483 commits on main, 324 changes merged, 2,338 automated tests with 0 failing, 0 CLI dependencies, and a chart of changes merged per day from Nov 12 to Nov 29. Counted Nov 30, 2026." width="100%"></a>
+<a href="https://github.com/Hex-Sight/changelog"><img src="assets/hexsight-work.png" alt="Built in the open: 500 commits on main, 340 changes merged, 2,369 automated tests with 0 failing, 0 CLI dependencies, and a chart of changes merged per day from Nov 12 to Nov 30. Counted Nov 30, 2026." width="100%"></a>
 
-#### Latest shipped, Nov 29
+#### Latest shipped, Nov 30
 
-- Coin Review: who bought at launch on Robinhood Chain
-- Coin Review: shared funding on Robinhood Chain
-- Launch card: show a Robinhood test sale the review already ran
-- All tools: every tool in one list, grouped by job
-- White paper: how a coin is scored, linked from the coin result
+- X bot: reply text and alt text for the coin card
+- Elysium: on-chain coin read from its node and explorer
+- Pons: show wallets the creator let skip the launch tax
+- Coin Review scores BNB Chain coins
+- Robinhood Chain: flag brand-new big wallets and quick sellers at launch
 
 <sub>Every change, day by day: <a href="https://github.com/Hex-Sight/changelog"><b>Hex-Sight/changelog</b></a></sub>
 
