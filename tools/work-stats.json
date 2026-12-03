@@ -1,7 +1,7 @@
 {
   "counted": "Dec 2, 2026",
-  "commits": 1027,
-  "merged": 370,
+  "commits": 1032,
+  "merged": 372,
   "tests": 2369,
   "cliDeps": 0,
   "version": "0.4.0",
@@ -89,15 +89,15 @@
     ],
     [
       "Dec 2",
-      8
+      13
     ]
   ],
   "byRepo": {
-    "Hex-Sight/HexSight": 987,
+    "Hex-Sight/HexSight": 991,
     "Hex-Sight/hexsight-lab": 31,
     "Hex-Sight/Paste-Guard": 3,
     "Hex-Sight/Hexsight-action": 2,
-    "Hex-Sight/Hex-Sight": 2,
+    "Hex-Sight/Hex-Sight": 3,
     "Hex-Sight/Changelog": 2
   }
 }

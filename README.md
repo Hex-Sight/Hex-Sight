@@ -24,10 +24,12 @@
 
 <a href="https://hexsight.app"><img src="assets/hexsight-showcase.png" alt="HexSight screens: the check page, a coin's creator powers, and Paste Guard stopping a key." width="100%"></a>
 
-<a href="https://github.com/Hex-Sight/changelog"><img src="assets/hexsight-work.png" alt="Built in the open: 1,027 commits across every HexSight repo and branch, 370 changes merged, 2,369 automated tests with 0 failing, 0 CLI dependencies, and a chart of commits per day from Nov 12 to Dec 2. Counted Dec 2, 2026." width="100%"></a>
+<a href="https://github.com/Hex-Sight/changelog"><img src="assets/hexsight-work.png" alt="Built in the open: 1,032 commits across every HexSight repo and branch, 372 changes merged, 2,369 automated tests with 0 failing, 0 CLI dependencies, and a chart of commits per day from Nov 12 to Dec 2. Counted Dec 2, 2026." width="100%"></a>
 
 #### Latest shipped, Dec 2
 
+- Deploys PRs 372 and 373
+- Lock dates on Robinhood Chain: how much is locked and the exact unlock day
 - Coin card: show the GeckoTerminal website when DexScreener lists none
 
 <sub>Every change, day by day: <a href="https://github.com/Hex-Sight/changelog"><b>Hex-Sight/changelog</b></a></sub>
