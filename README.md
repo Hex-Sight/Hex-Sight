@@ -24,15 +24,11 @@
 
 <a href="https://hexsight.app"><img src="assets/hexsight-showcase.png" alt="HexSight screens: the check page, a coin's creator powers, and Paste Guard stopping a key." width="100%"></a>
 
-<a href="https://github.com/Hex-Sight/changelog"><img src="assets/hexsight-work.png" alt="Built in the open: 500 commits on main, 340 changes merged, 2,369 automated tests with 0 failing, 0 CLI dependencies, and a chart of changes merged per day from Nov 12 to Nov 30. Counted Nov 30, 2026." width="100%"></a>
+<a href="https://github.com/Hex-Sight/changelog"><img src="assets/hexsight-work.png" alt="Built in the open: 1,027 commits across every HexSight repo and branch, 370 changes merged, 2,369 automated tests with 0 failing, 0 CLI dependencies, and a chart of commits per day from Nov 12 to Dec 2. Counted Dec 2, 2026." width="100%"></a>
 
-#### Latest shipped, Nov 30
+#### Latest shipped, Dec 2
 
-- X bot: reply text and alt text for the coin card
-- Elysium: on-chain coin read from its node and explorer
-- Pons: show wallets the creator let skip the launch tax
-- Coin Review scores BNB Chain coins
-- Robinhood Chain: flag brand-new big wallets and quick sellers at launch
+- Coin card: show the GeckoTerminal website when DexScreener lists none
 
 <sub>Every change, day by day: <a href="https://github.com/Hex-Sight/changelog"><b>Hex-Sight/changelog</b></a></sub>
 
