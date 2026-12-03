@@ -1,8 +1,9 @@
-# Keeps the work strip, "Latest shipped" and the changelog current.
+# Keeps the work strip and "Latest shipped" current.
 # Every 30 minutes it counts every HexSight commit (every repo, every branch, each one once)
 # and every merged change, redraws the strip, and commits only if something changed.
-# Needs one secret, HEXSIGHT_STATS_TOKEN: a fine-grained key that can read the HexSight repos
-# and write this repo and Hex-Sight/Changelog. Without it the job says so and stops.
+# Needs one secret, HEXSIGHT_STATS_TOKEN: a fine-grained key that can only READ the private
+# HexSight repos. This repo is written with GitHub's own short-lived job key, never that one.
+# Without the secret the job says so and stops.
 name: Refresh work strip
 
 on:
@@ -11,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: refresh
@@ -37,7 +38,6 @@ jobs:
         if: steps.key.outputs.ok == 'true'
         with:
           path: Hex-Sight
-          token: ${{ secrets.HEXSIGHT_STATS_TOKEN }}
       - uses: actions/setup-python@v5
         if: steps.key.outputs.ok == 'true'
         with:
@@ -48,5 +48,7 @@ jobs:
           GH_TOKEN: ${{ secrets.HEXSIGHT_STATS_TOKEN }}
         run: |
           python -m pip install --quiet pillow==11.0.0
-          git config --global url."https://x-access-token:${TOKEN}@github.com/".insteadOf "https://github.com/"
-          python -I Hex-Sight/tools/refresh.py --work "$GITHUB_WORKSPACE"
+          for r in HexSight hexsight-lab; do
+            git config --global "url.https://x-access-token:${TOKEN}@github.com/Hex-Sight/${r}.git.insteadOf" "https://github.com/Hex-Sight/${r}.git"
+          done
+          python -I Hex-Sight/tools/refresh.py --only profile --work "$GITHUB_WORKSPACE"

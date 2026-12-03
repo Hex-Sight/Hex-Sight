@@ -48,11 +48,10 @@ def merged_prs():
     rows, page = [], 1
     while True:
         out = sh("gh", "api", f"repos/Hex-Sight/HexSight/pulls?state=closed&per_page=100&page={page}",
-                 "--jq", '.[] | select(.merged_at != null) | [.number, .merged_at, .title] | @tsv')
+                 "--jq", '.[] | [.number, (.merged_at // ""), .title] | @tsv')
         got = [l.split("\t") for l in out.splitlines() if l.strip()]
-        n = len(sh("gh", "api", f"repos/Hex-Sight/HexSight/pulls?state=closed&per_page=100&page={page}", "--jq", ".[].number").split())
-        rows += got
-        if n < 100:
+        rows += [r for r in got if len(r) == 3 and r[1]]
+        if len(got) < 100:
             break
         page += 1
     return sorted(rows, key=lambda r: r[1])
@@ -161,13 +160,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True)
     ap.add_argument("--tests", type=int)
+    ap.add_argument("--only", choices=["profile", "changelog"],
+                    help="refresh just one repo (each repo's own job pushes only itself)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.work, exist_ok=True)
-
-    rows = merged_prs()
-    stats = json.load(open(STATS))
     today = (datetime.datetime.now(datetime.timezone.utc) + ET).date()
+    rows = merged_prs()
+
+    if a.only != "profile":
+        changelog = ensure_clone(a.work, "Hex-Sight/Changelog")
+        rebuild_changelog(changelog, rows, today)
+        last = day_of(rows[-1][1])
+        commit_push(changelog, f"Changelog through {label(last, True)}: {len(rows)} changes", a.dry_run)
+        if a.only == "changelog":
+            print(json.dumps({"merged": len(rows)}))
+            return
+
+    stats = json.load(open(STATS))
     first = datetime.date(2026, 11, 12)
     commits = all_commits(a.work)
     counts, by_repo = {}, {}
@@ -184,9 +194,7 @@ def main():
         stats["tests"] = a.tests
     json.dump(stats, open(STATS, "w"), indent=2)
 
-    changelog = ensure_clone(a.work, "Hex-Sight/Changelog")
     profile = ensure_clone(a.work, "Hex-Sight/Hex-Sight")
-    rebuild_changelog(changelog, rows, today)
     r = os.path.join(a.work, "_render")
     os.makedirs(r, exist_ok=True)
     sh(sys.executable, "-I", os.path.join(HERE, "render.py"), r)
@@ -194,10 +202,6 @@ def main():
         dst = os.path.join(profile, "assets", os.path.basename(f))
         open(dst, "wb").write(open(os.path.join(r, f), "rb").read())
     update_profile(profile, stats, rows)
-
-    last = day_of(rows[-1][1])
-    msg = f"Changelog through {label(last, True)}: {len(rows)} changes"
-    commit_push(changelog, msg, a.dry_run)
     commit_push(profile, f"Work strip: {stats['commits']:,} commits, {len(rows)} changes, counted {stats['counted']}", a.dry_run)
     print(json.dumps({k: stats[k] for k in ("commits", "byRepo", "merged", "tests", "counted")}))
 
